@@ -37,12 +37,30 @@ pip install .
 - Python >= 3.8
 - See `setup.py` for a full list of dependencies, including: `pandas`, `numpy`, `scipy`, `matplotlib`, `seaborn`, `h5py`, `tqdm`, `joblib`, `boto3`, `pyarrow`, `tables`, `nptyping`, `pyqt5`, `xarray`, and more.
 
+## Quick Start
+
+```python
+# Import the loader (note: use lowercase 'catalogger')
+from catalogger import AcqmLoader
+import pandas as pd
+
+# Load your catalog
+catalog = pd.read_csv('catalog_baseline.csv')
+
+# Initialize the loader
+loader = AcqmLoader(basepath='/path/to/data', catalog=catalog)
+
+# Get spike data for a recording
+spike_data = loader.get_spike_data('your_recording_name')
+```
+
+
 ## Usage
 
 ### Loading a Catalog
 
 ```python
-from Catalogger.Loaders import AcqmLoader
+from catalogger.Loaders import AcqmLoader
 import pandas as pd
 
 # Load a catalog CSV
@@ -79,27 +97,8 @@ spike_data = loader.get_spike_data('Trace_20240619_12_24_17_20174a_day46_ventral
 
 ## Drug Loading
 
-Catalogger includes a `DrugLoader` class for managing and analyzing drug application metadata and effects in your experiments. This class helps you load drug information, associate it with recordings, and perform downstream analyses.
-
-### Example Usage
-
-```python
-from catalogger.Loaders import DrugLoader
-import pandas as pd
-
-# Load the catalog
-catalog = pd.read_csv('catalog_baseline.csv')
-
-# Initialize the DrugLoader
-drug_loader = DrugLoader(catalog=catalog)
-
-# Access drug information for a specific experiment
-experiment_name = catalog['experiment_name'].iloc[0]
-drug_info = drug_loader.get_drug_info(experiment_name)
-print(drug_info)
-```
-
-- The `DrugLoader` can be used to filter experiments by drug, analyze drug effects, and integrate drug metadata into your analysis workflows.
+Catalogger includes a `DrugLoader` class for managing and analyzing drug application metadata and effects in your experiments.
+# TODO: Finish DrugLoader
 
 
 

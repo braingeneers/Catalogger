@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Catalogger"
+version = "0.1.0"
+description = "Package for loading and analyzing data from HD-MEA recordings based on catalogged metadata."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Hunter Schweiger", email = "hschweig@ucsc.edu"},
+    {name = "Ash Robbins"}
+]
+keywords = ["neuroscience", "electrophysiology", "HD-MEA", "organoids", "spike-sorting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+dependencies = [
+    "boto3",
+    "botocore",
+    "pandas",
+    "numpy",
+    "requests",
+    "s3transfer",
+    "pyarrow",
+    "tables",
+    "scipy",
+    "matplotlib",
+    "seaborn",
+    "h5py",
+    "statsmodels",
+    "tqdm",
+    "joblib",
+    "py-cpuinfo",
+    "python-dateutil",
+    "pytz",
+    "redis",
+    "smart_open",
+    "braingeneers",
+    "braingeneers-smart-open",
+    "schedule",
+    "nptyping",
+    "numexpr",
+    "pygments",
+    "pyqt5",
+    "pyqt5-qt5",
+    "pyqt5-sip",
+    "pillow",
+    "xarray",
+    "wrapt",
+    "zipp",
+    "typing-extensions",
+    "scienceplots",
+]
+
+[project.urls]
+Homepage = "https://github.com/hschweiger15/Catalogger"
+Repository = "https://github.com/hschweiger15/Catalogger.git"
+Issues = "https://github.com/hschweiger15/Catalogger/issues"
+
+[tool.setuptools]
+packages = ["catalogger"]
+
+[tool.setuptools.package-data]
+catalogger = ["*.csv"]
