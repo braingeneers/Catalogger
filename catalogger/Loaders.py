@@ -63,7 +63,7 @@ class AcqmLoader:
         """
         train, neuron_data, config, fs = self.load_curation(qm_path)
         train = [t*1000 for t in train]  # convert to ms if needed
-        return analysis.SpikeData(train, neuron_data={0: neuron_data})
+        return analysis.SpikeData(train, metadata={"neuron_data": neuron_data})
 
     def load_from_path_using_cat(self, exp_name, suffix='_params_params_low_ISI_acqm.zip'):
         """
@@ -126,7 +126,7 @@ class AcqmLoader:
                 try:
                     train, neuron_data, _, _ = AcqmLoader.load_curation(exp_path)
                     train = [t*1000 for t in train]
-                    sd = analysis.SpikeData(train, neuron_data={0: neuron_data})
+                    sd = analysis.SpikeData(train, metadata={"neuron_data": neuron_data})
 
                     num_units = len(train)
                     catalog.at[idx, 'num_units'] = num_units
